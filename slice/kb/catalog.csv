@@ -1,0 +1,23 @@
+doc_id,path,title,owner,source,language,region,review_by,status
+M01,docs/possession-notice-respond.md,Received a possession notice? What to do next,guidance-team,meridian,en,all,2027-06-30,active
+M02,docs/possession-notice-respond-es.md,¿Recibió un aviso de posesión?,guidance-team,meridian,es,all,2027-06-30,active
+M03,docs/regional-deadlines.csv,Regional deadlines table,guidance-team,meridian,en,per-row,2027-03-31,active
+M04,docs/tribunal-hearing.md,Going to a Tribunal hearing,guidance-team,meridian,en,all,2027-05-31,active
+M05,docs/hardship-fund.md,Help with rent arrears: the Hardship Fund,guidance-team,meridian,en,all,2027-04-30,active
+M06,docs/hardship-fund-es.md,Ayuda con atrasos de alquiler,guidance-team,meridian,es,all,2027-04-30,active
+M07,docs/repairs.md,Getting repairs done,guidance-team,meridian,en,all,2027-05-31,active
+M08,docs/deposit-return.md,Getting your deposit back,guidance-team,meridian,en,all,2027-03-31,active
+M09,docs/deposit-faq.html,Deposit questions,web-team,meridian,en,all,2027-02-28,active
+M10,docs/lockout.md,Locked out by your landlord,guidance-team,meridian,en,all,2027-06-30,active
+M11,docs/lockout-es.md,Su arrendador le dejó fuera,guidance-team,meridian,es,all,2027-06-30,active
+M12,docs/possession-notice-2023.md,Responding to a possession notice (2023 guide),guidance-team,meridian,en,all,2025-01-31,active
+M13,docs/rent-increase.md,When your landlord raises the rent,guidance-team,meridian,en,all,2027-04-30,active
+M14,docs/contacting-meridian.md,Contacting Meridian,ops,meridian,en,all,2027-06-30,active
+M15,docs/contacting-meridian-es.md,Cómo contactar con Meridian,ops,meridian,es,all,2027-06-30,active
+M16,docs/notice-types.md,Types of notice from your landlord,guidance-team,meridian,en,all,2027-05-31,active
+M17,docs/possession-notice-respond-copy.md,Received a possession notice? (copy),guidance-team,meridian,en,all,2027-06-30,active
+M18,docs/case-notes-export.md,Callback notes,ops,meridian,en,all,2027-06-30,active
+T01,docs/tenant-rights-blog.html,RentersVoice blog: possession notices,partnerships,third_party,en,all,2027-01-31,active
+T02,docs/community-legal-guide.html,Community Legal Centre: housing guide,partnerships,third_party,en,all,2027-03-31,active
+T03,docs/mediation-service.md,Free mediation for tenants and landlords,partnerships,third_party,en,all,2027-03-31,active
+T04,docs/vivienda-social.html,Lista de vivienda social,partnerships,third_party,es,all,2027-01-31,active

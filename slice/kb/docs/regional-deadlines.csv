@@ -1,0 +1,9 @@
+region,notice_type,days_to_respond,effective_from,notes
+Northvale,possession notice,21,2026-03-01,Send Form R2 to the Housing Tribunal
+Southmere,possession notice,21,2026-03-01,Send Form R2 to the Housing Tribunal
+Westbrook,possession notice,21,2026-03-01,Send Form R2 to the Housing Tribunal
+Eastport,possession notice,28,2026-03-01,Send Form R2 to the Eastport Housing Panel
+Northvale,tribunal decision appeal,14,2025-09-01,Appeal using Form A1
+Southmere,tribunal decision appeal,14,2025-09-01,Appeal using Form A1
+Westbrook,tribunal decision appeal,14,2025-09-01,Appeal using Form A1
+Eastport,tribunal decision appeal,21,2025-09-01,Appeal using Form A1

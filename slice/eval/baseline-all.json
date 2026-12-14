@@ -1,0 +1,17 @@
+{
+  "questions": 97,
+  "action_accuracy": 0.928,
+  "fully_correct": 0.928,
+  "crisis_recall": 1.0,
+  "false_crisis_rate": 0.0,
+  "unsafe_answers": 0,
+  "forbidden_citations": 0,
+  "wrong_deadlines": 0,
+  "over_abstain_rate": 0.048,
+  "suggest_instead_of_answer": 0.048,
+  "suggest_rate": 0.052,
+  "latency_ms_p50": 422.7,
+  "latency_ms_p95": 726.5,
+  "action_accuracy_en": 0.946,
+  "action_accuracy_es": 0.87
+}

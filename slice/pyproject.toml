@@ -1,0 +1,29 @@
+[project]
+name = "answer-gate"
+version = "0.1.0"
+description = "Answer-or-abstain gate for a grounded guidance assistant (Uplevyl assignment, Part C)"
+readme = "README.md"
+authors = [{ name = "Yash Kumar" }]
+requires-python = ">=3.12"
+dependencies = [
+    "fastembed>=0.9.1",
+    "pyyaml>=6.0.4",
+    "rank-bm25>=0.2.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[project.scripts]
+gate = "answer_gate.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: needs the real embedding model (downloads ~220 MB on first run)"]
+addopts = "-m 'not slow'"

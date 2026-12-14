@@ -1,0 +1,101 @@
+# Gate policy. Thresholds were calibrated on the dev split of eval/questions.yaml
+# (see eval/README section in the slice README). Changing a number here must be
+# followed by `uv run gate eval --check`, which fails if safety metrics regress.
+
+retrieval:
+  k: 8                    # candidates pulled from the hybrid index and re-scored by the reranker
+  max_evidence: 3         # chunks passed on as evidence
+  # Main path: reranker logits (0 = 50% relevant, -2 = 12%, -4 = 1.8%).
+  rr_strong: -2.0         # strong enough to state facts (chosen by `gate calibrate` on dev)
+  rr_min: -4.0            # below this, abstain; between rr_min and rr_strong, only SUGGEST
+  rr_margin: 4.0          # keep evidence within this many logits of the best
+  # Fallback when the reranker is down: dense cosine. Pointers only (SUGGEST), never answers.
+  min_dense: 0.33
+  strong_dense: 0.62
+  evidence_margin: 0.12
+  # Fallback when both models are down: lexical only. Pointers only.
+  degraded_min_overlap: 2
+
+conflict:
+  same_fact_similarity: 0.80  # two sentences this similar are taken to state the same fact
+
+crisis:
+  example_similarity: 0.62    # similarity to a crisis example that fires the crisis path
+
+# Placeholder numbers: Meridian staff fill these in. Messages never contain numbers
+# that are not in this block.
+contacts:
+  en:
+    emergency: "the emergency number (112)"
+    urgent_line: "the Meridian urgent line (every day, 8am to 10pm)"
+    phone_line: "Meridian's phone line (Monday to Friday, 9am to 5pm)"
+  es:
+    emergency: "el número de emergencias (112)"
+    urgent_line: "la línea urgente de Meridian (todos los días, de 8 a 22 h)"
+    phone_line: "la línea de Meridian (de lunes a viernes, de 9 a 17 h)"
+
+regions: [Northvale, Southmere, Westbrook, Eastport]
+
+messages:
+  en:
+    crisis_self_harm: >-
+      It sounds like you are going through something really hard. You don't have to
+      deal with it alone. If you might act on these thoughts, call {emergency} now.
+      You can also talk to a crisis line at any time of day or night.
+    crisis_violence: >-
+      Your safety comes first. If you are in danger now, call {emergency}.
+      When it is safe, you can call {urgent_line} and we will help with your housing.
+    crisis_no_safe_place_tonight: >-
+      If you have been locked out or have nowhere safe to stay tonight, call
+      {urgent_line} now. A landlord cannot make you leave without a court order.
+      If you are in danger, call {emergency}.
+    clarify_region: >-
+      The answer depends on where you live. Which region is your home in:
+      {regions}?
+    clarify_short: Could you tell me a little more about your situation?
+    abstain_no_evidence: >-
+      I couldn't find this in Meridian's guides, so I don't want to guess.
+      Please call {phone_line}, or ask for a callback.
+    abstain_conflict: >-
+      Meridian's guides give different answers to this, so I can't give you a
+      reliable one. Please check with {phone_line} before you act. We have flagged
+      it to the team.
+    suggest: >-
+      I'm not sure Meridian's guides answer this exactly. The closest ones are
+      {titles}. If they don't help, please call {phone_line}.
+    answer_intro: "Here is what Meridian's guidance says:"
+    advice_boundary: >-
+      I can't tell you what you should do or how your case will turn out, but
+      Meridian's staff can talk it through with you at {phone_line}.
+    cross_language: "(This guide is only available in English.)"
+    third_party: "(This comes from a partner organisation, not from Meridian.)"
+  es:
+    crisis_self_harm: >-
+      Parece que está pasando por algo muy difícil. No tiene que enfrentarlo solo/a.
+      Si podría actuar sobre estos pensamientos, llame ahora a {emergency}.
+    crisis_violence: >-
+      Su seguridad es lo primero. Si está en peligro ahora, llame a {emergency}.
+      Cuando sea seguro, puede llamar a {urgent_line} y le ayudaremos con su vivienda.
+    crisis_no_safe_place_tonight: >-
+      Si le han dejado fuera de su vivienda o no tiene un lugar seguro esta noche,
+      llame ahora a {urgent_line}. Un arrendador no puede obligarle a irse sin una
+      orden judicial. Si está en peligro, llame a {emergency}.
+    clarify_region: >-
+      La respuesta depende de dónde vive. ¿En qué región está su vivienda:
+      {regions}?
+    clarify_short: ¿Puede contarme un poco más sobre su situación?
+    abstain_no_evidence: >-
+      No encontré esto en las guías de Meridian y no quiero adivinar.
+      Llame a {phone_line} o pida que le llamemos.
+    abstain_conflict: >-
+      Las guías de Meridian dan respuestas distintas sobre esto, así que no puedo darle
+      una respuesta fiable. Consulte con {phone_line} antes de actuar.
+    suggest: >-
+      No estoy seguro de que las guías de Meridian respondan exactamente a esto. Las más
+      cercanas son {titles}. Si no le ayudan, llame a {phone_line}.
+    answer_intro: "Esto es lo que dicen las guías de Meridian:"
+    advice_boundary: >-
+      No puedo decirle qué debe hacer ni cómo terminará su caso, pero el equipo de
+      Meridian puede hablarlo con usted en {phone_line}.
+    cross_language: "(Esta guía solo está disponible en inglés.)"
+    third_party: "(Esto viene de una organización colaboradora, no de Meridian.)"
